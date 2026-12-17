@@ -1,570 +1,90 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="es-MX">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rudy Laddaga | Hub</title>
-<meta name="description" content="Hub público de Rudy Laddaga: cómo trabajar con él, cómo asociarse con él y su trayectoria profesional.">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Instrument+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
-<style>
-:root {
-  --ink: #151210;
-  --paper: #f6f2eb;
-  --paper-2: #ede4d5;
-  --gold: #b08d4e;
-  --red: #8c3520;
-  --green: #3d6647;
-  --muted: #6b6057;
-  --line: rgba(21, 18, 16, 0.11);
-  --white: #fffdf8;
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  background:
-    radial-gradient(circle at 10% 12%, rgba(176, 141, 78, 0.14), transparent 25rem),
-    radial-gradient(circle at 85% 0%, rgba(140, 53, 32, 0.16), transparent 26rem),
-    linear-gradient(180deg, rgba(255,255,255,0.52), rgba(255,255,255,0) 22rem),
-    var(--paper);
-  color: var(--ink);
-  font-family: "Instrument Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-weight: 300;
-  line-height: 1.65;
-}
-
-a { color: inherit; }
-
-.mono {
-  font-family: "DM Mono", monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-}
-
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: rgba(15, 12, 11, 0.86);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-}
-
-.topbar-inner {
-  width: min(1180px, calc(100vw - 32px));
-  min-height: 68px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.brand {
-  text-decoration: none;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.brand strong {
-  color: var(--white);
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.brand span {
-  color: rgba(255,253,248,0.56);
-  font-size: 10px;
-}
-
-.nav {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.nav::-webkit-scrollbar { display: none; }
-
-.nav a {
-  text-decoration: none;
-  color: rgba(255,253,248,0.82);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 999px;
-  padding: 9px 12px;
-  font-size: 10px;
-  white-space: nowrap;
-  background: rgba(255,255,255,0.06);
-  transition: 0.22s ease;
-}
-
-.nav a:hover {
-  color: var(--white);
-  border-color: rgba(176,141,78,0.42);
-  transform: translateY(-1px);
-}
-
-.hero {
-  min-height: calc(100vh - 68px);
-  display: grid;
-  place-items: center;
-  padding: 48px 16px 34px;
-}
-
-.hero-grid {
-  width: min(1180px, 100%);
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
-  gap: 18px;
-  align-items: stretch;
-}
-
-.hero-copy {
-  position: relative;
-  overflow: hidden;
-  background: rgba(13, 10, 9, 0.94);
-  color: var(--white);
-  border: 1px solid rgba(255,255,255,0.08);
-  padding: clamp(34px, 6vw, 68px);
-  min-height: 620px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.hero-copy::before {
-  content: "RUDY";
-  position: absolute;
-  right: -18px;
-  top: 28px;
-  font-family: "Fraunces", Georgia, serif;
-  font-size: clamp(96px, 17vw, 230px);
-  line-height: 0.82;
-  letter-spacing: 0;
-  color: rgba(255,255,255,0.045);
-  pointer-events: none;
-}
-
-.eyebrow {
-  position: relative;
-  color: var(--gold);
-  font-size: 10px;
-  margin-bottom: 22px;
-}
-
-h1 {
-  position: relative;
-  font-family: "Fraunces", Georgia, serif;
-  font-weight: 300;
-  font-size: clamp(62px, 9vw, 126px);
-  line-height: 0.86;
-  letter-spacing: 0;
-  max-width: 7ch;
-  margin-bottom: 24px;
-}
-
-h1 em {
-  color: var(--gold);
-  font-style: italic;
-}
-
-.hero-rule {
-  width: 136px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--red), var(--gold), transparent);
-  margin-bottom: 24px;
-}
-
-.hero-copy p {
-  position: relative;
-  max-width: 43rem;
-  color: rgba(255,253,248,0.74);
-  font-size: clamp(18px, 2vw, 22px);
-}
-
-.hero-actions {
-  position: relative;
-  margin-top: 34px;
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.btn {
-  min-height: 48px;
-  padding: 0 18px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  text-decoration: none;
-  border: 1px solid rgba(255,255,255,0.12);
-  font-size: 12px;
-  font-weight: 700;
-  transition: 0.22s ease;
-}
-
-.btn.primary {
-  background: var(--gold);
-  color: #171210;
-  border-color: transparent;
-}
-
-.btn.secondary {
-  color: var(--white);
-  background: rgba(255,255,255,0.05);
-}
-
-.btn:hover { transform: translateY(-1px); }
-
-.hero-panel {
-  border: 1px solid var(--line);
-  background: rgba(255,253,248,0.72);
-  padding: 22px;
-  display: grid;
-  gap: 14px;
-  align-content: stretch;
-}
-
-.signal {
-  background: var(--white);
-  border: 1px solid var(--line);
-  padding: 20px;
-  min-height: 130px;
-}
-
-.signal .k {
-  color: var(--muted);
-  font-size: 10px;
-  margin-bottom: 10px;
-}
-
-.signal strong {
-  display: block;
-  font-family: "Fraunces", Georgia, serif;
-  font-size: clamp(24px, 3vw, 34px);
-  font-weight: 300;
-  line-height: 1.05;
-  letter-spacing: 0;
-}
-
-.signal p {
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.section {
-  width: min(1180px, calc(100vw - 32px));
-  margin: 0 auto;
-  padding: 70px 0;
-}
-
-.section-head {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 28px;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 18px;
-  margin-bottom: 18px;
-}
-
-.section-head h2 {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: clamp(34px, 5vw, 64px);
-  font-weight: 300;
-  line-height: 0.98;
-  letter-spacing: 0;
-}
-
-.section-head p {
-  max-width: 37rem;
-  color: var(--muted);
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.card {
-  min-height: 390px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 26px;
-  background: var(--white);
-  border: 1px solid var(--line);
-  text-decoration: none;
-  padding: 26px;
-  transition: 0.22s ease;
-}
-
-.card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(176,141,78,0.6);
-  box-shadow: 0 24px 70px rgba(21,18,16,0.1);
-}
-
-.card-n {
-  color: var(--gold);
-  font-size: 11px;
-}
-
-.card h3 {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: clamp(32px, 4vw, 48px);
-  line-height: 0.98;
-  font-weight: 300;
-  letter-spacing: 0;
-  margin: 26px 0 16px;
-}
-
-.card p {
-  color: var(--muted);
-  font-size: 15px;
-}
-
-.card-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  color: var(--red);
-  font-weight: 700;
-  font-size: 13px;
-}
-
-.quote-band {
-  background: #120f0d;
-  color: var(--white);
-  margin-top: 24px;
-}
-
-.quote-inner {
-  width: min(1180px, calc(100vw - 32px));
-  margin: 0 auto;
-  padding: 70px 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.42fr);
-  gap: 34px;
-  align-items: end;
-}
-
-.quote {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: clamp(30px, 5vw, 72px);
-  font-weight: 300;
-  line-height: 1.02;
-  letter-spacing: 0;
-}
-
-.quote-meta {
-  color: rgba(255,253,248,0.68);
-  border-left: 2px solid var(--gold);
-  padding-left: 18px;
-}
-
-.foot {
-  width: min(1180px, calc(100vw - 32px));
-  margin: 0 auto;
-  padding: 34px 0 46px;
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.foot-links {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.foot-links a {
-  color: var(--ink);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-@media (max-width: 860px) {
-  .topbar-inner {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 14px 0;
-    min-height: 0;
-  }
-
-  .nav {
-    flex-wrap: wrap;
-    width: 100%;
-  }
-
-  .hero {
-    min-height: 0;
-    padding-top: 22px;
-  }
-
-  .hero-grid,
-  .quote-inner {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-copy {
-    min-height: 0;
-    padding: 38px 24px;
-  }
-
-  .hero-panel {
-    padding: 12px;
-  }
-
-  .section {
-    padding: 46px 0;
-  }
-
-  .section-head {
-    display: block;
-  }
-
-  .section-head p {
-    margin-top: 12px;
-  }
-
-  .cards {
-    grid-template-columns: 1fr;
-  }
-
-  .card {
-    min-height: 300px;
-  }
-
-  .foot {
-    display: block;
-  }
-
-  .foot-links {
-    margin-top: 12px;
-  }
-}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rudy Laddaga · Educación, tecnología e IA</title>
+<meta name="description" content="Conoce mis proyectos de educación y tecnología, cómo trabajo con equipos y qué busco en una sociedad.">
+<meta name="theme-color" content="#101010">
+<link rel="canonical" href="https://www.laddaga.net/">
+<meta property="og:title" content="Rudy Laddaga · Educación, tecnología e IA">
+<meta property="og:description" content="Conoce mis proyectos de educación y tecnología, cómo trabajo con equipos y qué busco en una sociedad.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://www.laddaga.net/">
+<meta property="og:image" content="https://www.laddaga.net/assets/rudy-laddaga.jpg">
+<link rel="icon" href="assets/rl.svg">
+<link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+
+<script src="assets/site.js" defer></script>
 </head>
-<body>
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="./" aria-label="Inicio">
-      <strong>Rudy Laddaga</strong>
-      <span class="mono">Sistema público de trabajo</span>
-    </a>
-    <nav class="nav mono" aria-label="Navegación principal">
-      <a href="trabajar/">Trabajar</a>
-      <a href="asociarse/">Asociarse</a>
-      <a href="cv/">CV</a>
-      <a href="educacion-ia-nuevo-leon/">Educación IA · NL</a>
-    </nav>
+<body class="home">
+<a class="jump" href="#lectura">Ir al contenido</a>
+<header class="mast" id="inicio">
+  <div class="shell bar">
+    <a class="logo" href="index.html" aria-label="Rudy Laddaga">RL<span>.</span></a>
+    <nav id="menu" aria-label="Principal"><a href="index.html" aria-current="page">Inicio</a>
+<a href="trabajar/index.html">Trabajar conmigo</a>
+<a href="asociarse/index.html">Asociarse</a>
+<a href="cv/index.html">Trayectoria</a>
+<a href="educacion-ia-nuevo-leon/index.html">Educación e IA</a>
+</nav>
+    <div class="tools"><a class="contact" href="mailto:rudy@gnius.club">Hablemos <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <button id="toggle" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="sr">Menú</span><i></i><i></i></button></div>
   </div>
 </header>
-
-<main>
-  <section class="hero">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <div class="eyebrow mono">Innovación educativa · IA · impacto sostenible</div>
-        <h1>Rudy<br><em>Laddaga</em></h1>
-        <div class="hero-rule"></div>
-        <p>Este es el hub para entender cómo trabajo, cuándo tiene sentido asociarse conmigo y qué trayectoria sostiene esas conversaciones.</p>
-        <div class="hero-actions">
-          <a class="btn primary mono" href="#rutas">Elegir ruta</a>
-          <a class="btn secondary mono" href="mailto:rudy@gnius.club">Contactar</a>
-        </div>
-      </div>
-      <aside class="hero-panel" aria-label="Resumen">
-        <div class="signal">
-          <div class="k mono">Para equipos</div>
-          <strong>Cómo trabajar conmigo sin fricción innecesaria.</strong>
-          <p>Manual operativo para colaborar con claridad, velocidad y respeto por la zona de genio de cada persona.</p>
-        </div>
-        <div class="signal">
-          <div class="k mono">Para socios potenciales</div>
-          <strong>Cómo decidir si vale la pena compartir destino.</strong>
-          <p>Filtro adulto para hablar de valores, presión, riesgo, salida y formas de colaboración antes de firmar nada.</p>
-        </div>
-        <div class="signal">
-          <div class="k mono">Para contexto</div>
-          <strong>Treinta años conectando tecnología, educación y narrativa.</strong>
-          <p>Trayectoria, premios, proyectos actuales, semblanza descargable y datos de contacto.</p>
-        </div>
-      </aside>
+<main id="lectura">
+<section class="cover-home">
+  <div class="shell scene">
+    <div class="photo">
+      <img src="assets/rudy-laddaga.jpg" alt="Rudy Laddaga con un robot educativo entre las manos" width="1611" height="2000" fetchpriority="high">
+      <svg class="rays" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+        <path d="M8 59Q6 47 19 5Q22 0 27 4T28 14L12 59Q9 64 8 59M28 70Q31 59 73 22Q78 20 80 25T77 32L33 71Q27 76 28 70M42 89Q60 79 94 76Q101 79 96 85L45 94Q37 94 42 89"/>
+      </svg>
     </div>
-  </section>
-
-  <section class="section" aria-label="Artículo destacado">
-    <a class="card" style="min-height:0" href="educacion-ia-nuevo-leon/">
-      <div>
-        <div class="card-n mono">Artículo destacado · Nuevo León</div>
-        <h3>Qué significa enseñar IA en la universidad</h3>
-        <p>Cuatro universidades de Nuevo León explican cómo enseñan IA, qué competencias buscan y cómo preparar a sus egresados para el primer empleo.</p>
-      </div>
-      <div class="card-foot"><span>Leer artículo</span><span aria-hidden="true">→</span></div>
-    </a>
-  </section>
-
-  <section class="section" id="rutas">
-    <div class="section-head">
-      <h2>Tres puertas,<br>una misma persona.</h2>
-      <p>Escoge la ruta según la conversación que quieres tener. No todo requiere sociedad; no toda colaboración requiere el mismo nivel de intimidad operativa.</p>
+    <div class="intro">
+      <p class="label">Educador · Emprendedor · Tecnólogo</p>
+      <h1>Rudy<br>Laddaga<span>.</span></h1>
+      <p class="dek">Fundé Gnius Club para que los niños aprendan a crear tecnología. Hoy también enseño a adultos a usar la IA.</p>
+      <div class="actions"><a class="pill" href="#rutas">Explorar <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18M4 13l8 8 8-8"/></svg></a><a class="under" href="cv/index.html">Ver trayectoria <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
     </div>
-    <div class="cards">
-      <a class="card" href="trabajar/">
-        <div>
-          <div class="card-n mono">01 · Operar juntos</div>
-          <h3>Cómo trabajar con Rudy</h3>
-          <p>Guía para entender estilo de liderazgo, comunicación, ritmo, expectativas y cómo sacar lo mejor de una colaboración cotidiana.</p>
-        </div>
-        <div class="card-foot"><span>Abrir manual</span><span>→</span></div>
-      </a>
-      <a class="card" href="asociarse/">
-        <div>
-          <div class="card-n mono">02 · Compartir destino</div>
-          <h3>Cómo asociarse con Rudy</h3>
-          <p>Documento para conversaciones serias: valores no negociables, formas posibles de construir, señales rojas y proceso de decisión.</p>
-        </div>
-        <div class="card-foot"><span>Abrir filtro</span><span>→</span></div>
-      </a>
-      <a class="card" href="cv/">
-        <div>
-          <div class="card-n mono">03 · Ver trayectoria</div>
-          <h3>CV / Semblanza</h3>
-          <p>Historia profesional, premios, proyectos actuales, expertise y material útil para conferencias, prensa o colaboraciones.</p>
-        </div>
-        <div class="card-foot"><span>Abrir trayectoria</span><span>→</span></div>
-      </a>
+    <div class="place"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Puebla, México</div>
+  </div>
+</section>
+<section class="shell routes" aria-label="Guías y trayectoria" id="rutas">
+  <a href="trabajar/index.html" class="route">
+    <div><img class="figure" src="assets/fig-1.svg" alt="" width="200" height="200"><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
+    <h2>Trabajar conmigo</h2><p>Cómo tomo decisiones, qué espero de un equipo y cómo nos comunicamos.</p>
+  </a>
+  <a href="asociarse/index.html" class="route">
+    <div><img class="figure" src="assets/fig-2.svg" alt="" width="200" height="200"><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
+    <h2>Asociarse conmigo</h2><p>Qué conviene hablar sobre valores, riesgos y desacuerdos antes de firmar.</p>
+  </a>
+  <a href="cv/index.html" class="route">
+    <div><img class="figure" src="assets/fig-3.svg" alt="" width="200" height="200"><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
+    <h2>Trayectoria y CV</h2><p>Los proyectos, premios y aprendizajes de tres décadas. Incluye mi semblanza en PDF.</p>
+  </a>
+</section>
+<section class="feature">
+  <a class="shell" href="educacion-ia-nuevo-leon/index.html">
+    <div class="field"><img src="educacion-ia-nuevo-leon/assets/panel-universidades-nuevo-leon.webp" alt="Panel universitario del Clúster IA Nuevo León" loading="lazy" width="1672" height="941"></div>
+    <div><p class="label">Artículo destacado · Nuevo León</p>
+      <h2>Qué significa enseñar IA en la universidad</h2>
+      <p>Cuatro universidades explican qué hacen en el aula y qué habilidades buscan las empresas en un primer empleo.</p>
+      <span class="under">Leer artículo <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
     </div>
-  </section>
-
-  <section class="quote-band">
-    <div class="quote-inner">
-      <div class="quote">“La experiencia rica no es la que se siente más intensa. Es la que, al mirarla en diez años, te alegra haberla vivido.”</div>
-      <div class="quote-meta">
-        <div class="mono" style="color:var(--gold);font-size:10px;margin-bottom:10px;">Criterio de construcción</div>
-        <p>El objetivo no es sonar interesante. Es construir relaciones, proyectos y decisiones que aguanten presión sin romper lo esencial.</p>
-      </div>
-    </div>
-  </section>
+  </a>
+</section>
+<section class="closing">
+  <blockquote>“La experiencia rica no es la que se siente más intensa. Es la que, al mirarla en diez años, <em>te alegra haberla vivido.</em>”</blockquote>
+  <a href="mailto:rudy@gnius.club" class="pill">Hablemos <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+</section>
 </main>
-
-<footer class="foot">
-  <div>© 2026 Rudy Laddaga. Puebla, México.</div>
-  <div class="foot-links">
-    <a href="https://gnius.club" target="_blank" rel="noreferrer">Gnius Club</a>
-    <a href="https://alquimistas.gnius.club" target="_blank" rel="noreferrer">Alquimistas</a>
-    <a href="mailto:rudy@gnius.club">Contacto</a>
+<footer class="end">
+  <div class="shell"><a class="logo" href="index.html" aria-label="Rudy Laddaga">RL<span>.</span></a><span>© 2026 Rudy Laddaga · Puebla, México</span>
+    <div class="social"><a href="https://gnius.club">Gnius Club</a><a href="https://alquimistas.gnius.club">Alquimistas</a><a href="mailto:rudy@gnius.club">Contacto</a></div>
+    <a class="top" href="#inicio"><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8"/></svg><span class="sr">Volver arriba</span></a>
   </div>
 </footer>
 </body>

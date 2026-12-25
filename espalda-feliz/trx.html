@@ -26,15 +26,19 @@ button{font:inherit}
 .between{justify-content:space-between}
 label{font-size:13px;color:var(--muted);font-weight:700}
 input,select,p{line-height:1.45}h2,h3{margin:0 0 6px}a{color:inherit}small{display:block;margin:8px 0;color:var(--good)}.done{background:var(--good);color:white}button{cursor:pointer}progress{width:100%;accent-color:var(--good)}
-</style></head>
+.gear{display:inline-block;font-size:12px;font-weight:800;padding:5px 10px;background:#e6eee9;color:#205649;border-radius:16px;margin-bottom:10px}.purple{background:#efe5fa;color:#64348c}#modo{display:block;width:100%;padding:12px;border-radius:12px;font-size:16px;background:white;color:var(--ink);margin:6px 0 12px}progress{accent-color:var(--good);width:100%}summary{cursor:pointer;font-weight:bold;padding:12px 0}
+label{display:block;margin-top:10px}input{display:block;width:100%;min-width:0;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink)}small{overflow-wrap:anywhere}</style></head>
 <body><main class="app">
-<header class="hero"><div class="kicker">Espalda Feliz · Viaje</div><h1>STX + tabla</h1><p>3 días · deja un día de descanso entre sesiones</p></header>
+<header class="hero"><div class="kicker">Espalda Feliz · Viaje</div><h1>Vacaciones PRO</h1><p>STX + tabla + ligas · 25–35 min · 3 días · deja un día de descanso entre sesiones</p></header>
 <section class="card"><a href="./">← Volver al gimnasio</a>
-<p style="color:var(--danger)"><b>Antes de colgar las correas:</b> comprueba que todo su recorrido quede fuera del alcance de las aspas de cualquier ventilador, incluso apagado. Si no hay separación clara, no uses ese punto.</p>
+<details open><summary>Antes de empezar · revisa tu equipo</summary><p style="color:var(--danger)"><b>Antes de colgar las correas:</b> comprueba que todo su recorrido quede fuera del alcance de las aspas de cualquier ventilador, incluso apagado. Si no hay separación clara, no uses ese punto.</p>
 <p>Despeja el paso y el piso. Comprueba sin apoyarte en las correas que puedes moverte hacia el centro del cuarto y a ambos lados sin topar con la pared ni los muebles.</p>
 <p><b>Antes de cargar tu peso:</b> usa solo correas de suspensión no elásticas con asas y anclaje verificado para ese uso, instalado según el fabricante. Revisa el anclaje, la extensión compatible, los conectores, las correas y las hebillas. Si tienes dudas, no lo uses.</p>
 <p>Camina suave 3–5 min. Empieza casi vertical, con ambos pies firmes, sin tirones y respirando libremente. Si aparece dolor, hormigueo o debilidad, detente. Respeta las restricciones de tu fisioterapeuta.</p>
 <p><b>Tabla · días A y C.</b> Ábrela por completo sobre piso seco y antiderrapante. Encaja ambas asas a fondo en posiciones simétricas. Si faltan, se mueve o no queda estable, haz lagartijas contra la pared sin tabla. No uses las correas al mismo tiempo.</p>
+<p><b>Ligas:</b> revisa toda la banda y uniones. Si hay grietas, desgaste, zonas pegajosas o dudas sobre su estado, no la uses. Empieza con tensión ligera, lejos de la cara y sin soltar de golpe. No improvises anclajes ni nudos.</p></details>
+<label>Rutina<select id="modo"><option value="pro">PRO · STX + tabla + ligas</option><option value="base">Clásica · STX + tabla</option></select></label>
+<p id="ayuda">Si no tienes el tipo de liga indicado, omite ese ejercicio o elige Clásica. Los objetivos son orientativos: deja 2–3 repeticiones en reserva.</p>
 <label>Fecha<input id="fecha" type="date"></label>
 <nav class="grid3"><button class="tab">A</button><button class="tab">B</button><button class="tab">C</button></nav>
 <h2 style="margin-top:16px" id="titulo"></h2>
@@ -78,6 +82,30 @@ function demo(card,id,name){
  elbow=[a+26,b];hand=[a+26+26*Math.cos(angle),b-26*Math.sin(angle)]
  }
  ctx.clearRect(0,0,320,210);
+ if(bandas[id]){
+ const ink='#7a469f', leg=id==='w'||id==='n',cx=160+(id==='w'?28*u:0);
+ const span=22+(id==='w'?13*Math.sin(Math.PI*u):0);
+ const hands=[],knees=[];
+ line([[35,190],[285,190]],2,'#b8b4a9');
+ line([[cx,98],[cx,49]],18);line([[cx,27],[cx,28]],22);
+ if(id==='n')line([[64,184],[64,89],[103,89],[103,184]],5,'#968776');
+ for(const sign of [-1,1]){
+ const lift=id==='n'&&sign===1?u:0,fx=cx+sign*span+32*lift;
+ const k=[(cx+fx)/2+sign*6,139-3*lift];knees.push([k[0],129-3*lift]);
+ line([[cx+sign*7,98],k,[fx,182-8*lift],[fx+sign*9,183-8*lift]]);
+ const sh=[cx+sign*14,50];let mid=[cx+sign*23,80],tip=[cx+sign*25,108];
+ if(id==='n'&&sign<0)tip=[99,88];
+ if(id==='c')tip=[mid[0]+sign*10*Math.sin(u*2.6),80+28*Math.cos(u*2.6)];
+ if(id==='h'){let a=1.42*u;mid=[sh[0]+sign*31*Math.sin(a),50+31*Math.cos(a)];tip=[sh[0]+sign*60*Math.sin(a),53+60*Math.cos(a)]}
+ if(id==='o'){tip=[cx+sign*(21+54*u),63];mid=[cx+sign*(18+28*u),62]}
+ if(id==='d')tip=sign<0?[cx,54]:[cx+23+22*Math.cos(1.55*u),80+29*Math.sin(1.55*u)];
+ line([sh,mid,tip],7,'#15765f');hands.push(tip)
+ }
+ if(leg)line(knees,9,ink);
+ else if('ch'.includes(id))line([hands[0],[cx-22,186],[cx+22,186],hands[1]],3,ink);
+ else line(hands,4,ink);
+ return
+ }
  if(id==='a'||id==='g'){
  const color=id==='a'?'#2160b3':'#137553',ang=.56-.32*u;
  const pos=d=>[83+d*Math.cos(ang),181-d*Math.sin(ang)];
@@ -112,7 +140,15 @@ function demo(card,id,name){
  draw(0)
 }
 const flexion='Apoya las rodillas sobre una superficie acolchada. Mantén hombros, cadera y rodillas alineados, abdomen firme. Dobla los codos hacia atrás en diagonal, baja solo un poco y empuja sin hundir la cintura. Si pierdes la línea, cambia a la pared.';
+const bandas={c:'Larga',o:'Larga plana',w:'Minibanda',n:'Minibanda',h:'Larga',d:'Larga plana'};
 const ejercicios={
+ c:['Curl de bíceps','10','Pisa el centro con ambos pies y calzado firme. Palmas hacia delante y codos pegados al cuerpo. Flexiona los codos sin balancear el torso y baja despacio.'],
+ o:['Aperturas inversas','10','Sujeta la banda frente al pecho, por debajo de los hombros. Abre los brazos con codos suaves, sin arquear la espalda. Regresa lentamente.'],
+ w:['Caminata lateral','8 por lado','Coloca la banda en los muslos, arriba de las rodillas. Flexiona un poco las piernas. Da pasos cortos de lado, sin juntar los pies ni meter las rodillas. Alterna direcciones.'],
+ n:['Abducción de cadera','10 por lado','Banda arriba de las rodillas. Apóyate en una silla estable contra la pared. Separa una pierna sin inclinar el tronco, punta al frente. Regresa lento y cambia de lado.'],
+ h:['Elevaciones laterales','8','Pisa el centro con calzado firme. Eleva los brazos hacia los lados con codos suaves, sin pasar los hombros ni encogerlos. Baja lentamente.'],
+ d:['Extensión de tríceps','10 por lado','Sujeta un extremo con una mano contra el pecho. Con la otra, codo junto al costado, estira hacia abajo sin mover el hombro. Vuelve con control y cambia de brazo.'],
+
  a:['Lagartija · azul','4–6','Asas azules a una distancia ligeramente mayor que el ancho de hombros, sin ir a los extremos. '+flexion],
  g:['Lagartija · verde · tríceps','3–5','Asas verdes algo más juntas que en A, cerca del ancho de hombros, codos cerca del cuerpo. Si quedan demasiado juntas o molestan, usa el agarre cómodo del día A. '+flexion],
  s:['Sentadilla asistida','6–8','De frente al anclaje. Lleva la cadera atrás como para sentarte. Baja poco, apoya toda la planta y sube con las piernas, sin jalar de las asas.'],
@@ -124,7 +160,10 @@ const ejercicios={
  x:['Extensión de tríceps · opcional','5–6','De espaldas al anclaje, brazos extendidos al frente. Con poca inclinación y codos fijos, flexiónalos acercando la frente a las manos. Estira los codos sin arquear la espalda.'],
  e:['Sentadilla en paso corto','4 por lado','De frente, adelanta un pie un paso corto y deja ambos apoyados. Flexiona ligeramente las rodillas y vuelve a subir con el tronco vertical. Cambia el pie adelantado. Si pierdes estabilidad, omítela.']
 };
-const dias=[['Base y bíceps','sratb'],['Control lateral','lrst'],['Piernas y tríceps','egrt']];
+const clasica=[['Base y bíceps','sratb'],['Control lateral','lrst'],['Piernas y tríceps','egrt']];
+const pro=[['Pecho y bíceps','sracot'],['Piernas y estabilidad','ewrhnt'],['Espalda y tríceps','srgdco']];
+let dias=pro;
+const metas={s:10,r:10,a:'6–8',g:'5–6',t:12,e:'6 por lado'};
 const $=s=>document.querySelector(s), fecha=$('#fecha'), tabs=[...document.querySelectorAll('nav button')];
 const hoy=new Date(); hoy.setMinutes(hoy.getMinutes()-hoy.getTimezoneOffset()); fecha.value=hoy.toISOString().slice(0,10);
 let dia=0,registro={},actual;
@@ -145,7 +184,7 @@ function pintar(){
  actual={}; avance(); if(!f){$('#titulo').textContent='Elige una fecha';return}
  actual=registro[f+':'+dia]??={};
  for(const id of dias[dia][1]){
- const [nombre,reps,guia]=ejercicios[id], dato=actual[id]??={series:[false,false],nota:''};
+ const [nombre,base,guia]=ejercicios[id], reps=dias===pro?(metas[id]||base):base, dato=actual[id]??={series:[false,false],nota:''};
  const previas=Object.keys(registro).sort().reverse().filter(k=>k.slice(0,10)<f&&registro[k][id]?.series.some(Boolean));
  const anterior=previas.find(k=>registro[k][id].nota.trim());
  const ajuste=previas.find(k=>registro[k][id].altura?.trim());
@@ -157,6 +196,15 @@ function pintar(){
  labels[0].querySelector('input').placeholder='Ej. rodillas · 5 reps';
  labels[1].firstChild.textContent='Color y posición de las asas';
  labels[1].querySelector('input').placeholder='Ej. azul interior o pared';
+ }
+ const badge=document.createElement('span');badge.className='gear'+(bandas[id]?' purple':'');
+ badge.textContent=bandas[id]?'Liga · '+bandas[id]:('ag'.includes(id)?'Tabla':'STX');c.prepend(badge);
+ if(bandas[id]){
+ const labels=c.querySelectorAll('label');
+ labels[0].firstChild.textContent='Repeticiones y notas';
+ labels[0].querySelector('input').placeholder='Ej. 8 por lado';
+ labels[1].firstChild.textContent='Color y resistencia de la liga';
+ labels[1].querySelector('input').placeholder='Ej. morada · ligera';
  }
  if(anterior)c.querySelector('small').textContent='Última vez · '+anterior.slice(0,10)+' · '+registro[anterior][id].nota;
  const altura=c.querySelector('.altura');
@@ -173,5 +221,8 @@ function pintar(){
  }
  avance()
 }
+const modo=$('#modo');
+try{if(localStorage.getItem(clave+'-modo')==='base'){modo.value='base';dias=clasica}}catch{}
+modo.onchange=()=>{dias=modo.value==='base'?clasica:pro;try{localStorage.setItem(clave+'-modo',modo.value)}catch{aviso()}pintar()};
 tabs.forEach((b,i)=>b.onclick=()=>{dia=i;pintar()});fecha.onchange=pintar;pintar()
 </script></body></html>

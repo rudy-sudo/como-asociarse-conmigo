@@ -1,20 +1,21 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Espalda Feliz · Vacaciones 3.0</title>
+<title>Espalda Feliz · Vacaciones 3.1</title>
 <style>
 *{box-sizing:border-box}body{background:#f4f1ea;color:#173931;font:16px/1.45 system-ui;margin:auto;max-width:550px;padding:14px 14px 155px;overflow-wrap:anywhere}
 header,section,details,article{background:#fffefa;border-radius:21px;padding:18px;margin:12px 0;box-shadow:0 3px 16px #1232}
 header{background:linear-gradient(125deg,#113e38,#216355);color:white}h1,h2,h3,p{margin:6px 0 12px}h1{font-size:29px}h2{font-size:22px}h3{font-size:19px}
 button,select,input{font:inherit;color:inherit;background:white;border:1px solid #c8d6cf;border-radius:12px;padding:10px;min-height:45px;min-width:0;max-width:100%}
 a{color:inherit}button,summary{cursor:pointer;font-weight:650}select,input{width:100%;margin:4px 0 8px}label,small{font-size:14px;display:block}small{color:#49675d;white-space:pre-line}
-.row{display:flex;gap:6px;flex-wrap:wrap}.row>*{flex:1 1 70px;min-width:0}nav button{padding:8px 4px;font-size:14px}button[aria-pressed=true],#save,#run{background:#11594d;color:white}
+.row{display:flex;gap:6px;flex-wrap:wrap}.row>*{flex:1 1 70px;min-width:0}nav.row{display:grid;grid-template-columns:repeat(3,1fr)}nav button{padding:8px 4px;font-size:14px}button[aria-pressed=true],#save,#run{background:#11594d;color:white}
 footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);background:#fffefa;width:min(550px,100%);padding:10px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -3px 20px #1232;text-align:center}
 #save{width:100%;margin-top:5px}#msg{font-size:14px}b{color:#754389}.last,#clock{background:#e5f3ec;border-radius:12px;padding:12px;margin:12px 0;white-space:pre-line;font-size:14px}#clock{font-size:21px;font-weight:bold}button:disabled{opacity:.55}hr{border:0;border-top:1px solid #ddd}article p{font-size:15px}
 </style>
-<header><a href="./">← Gimnasio</a><h1>Vacaciones 3.0</h1>ESPALDA FELIZ　/　Fuerza después del yoga</header>
+<header><a href="./">← Gimnasio</a><h1>Vacaciones 3.1</h1>ESPALDA FELIZ　/　Fuerza después del yoga</header>
 <details id="hist"><summary>Mi progreso · historial y registros anteriores</summary><div id="log"></div></details>
 <section>
 <label>Fecha de la sesión<input type="date" id="date"></label>
-<nav class="row"></nav><h2 id="title"></h2>
+<nav class="row"></nav><h2 id="title"></h2><small id="yoga"></small>
+<label id="legs" hidden style="display:none"><input type="checkbox" id="intense" style="width:22px;min-height:22px;vertical-align:middle"> Yoga de piernas intenso · solo una serie</label>
 <label>¿Cómo amaneció tu espalda tras la sesión de ayer?<select id="morning"><option value="">Sin registrar</option><option>Bien</option><option>Rigidez</option><option>Dolor lumbar</option></select></label>
 <label>¿Cómo terminaste el yoga?<select id="energy"><option value="">Elige cómo te sientes</option><option>Con energía</option><option>Algo fatigado</option><option>Muy fatigado</option><option>Con dolor lumbar</option></select></label>
 <small>Zonas muy trabajadas hoy · toca para omitir su carga</small><div id="areas" class="row"></div>
@@ -43,7 +44,7 @@ const moves={
  H:['Hombro derecho','Hombros Brazos Espalda','Barra vertical en la mano derecha al costado, codo suave. Oscila en corto sin inclinarte.'],
  I:['Hombro izquierdo','Hombros Brazos Espalda','Barra vertical en la mano izquierda al costado. Usa una oscilación pequeña y controlada.']
 }
-const plans={A:['Lun · Espalda y bíceps','RcoT'],B:['Mié · Piernas y glúteos','SNEK'],C:['Vie · Tren superior','aRcD'],F:['Sáb · FLEXI-BAR','FHIG'],X:['Recuperación',''],L:['Registro anterior · manual','']}
+const plans={A:['Espalda y bíceps','RcoT'],B:['Piernas y glúteos','SNEKT'],C:['Pecho, espalda y brazos','aRDc'],F:['FLEXI-BAR · ligero y opcional','FHIG'],X:['Recuperación',''],L:['Registro anterior · manual','']}
 const oldNames={s:'Sentadilla asistida',r:'Remo STX',a:'Lagartijas azules',g:'Lagartijas verdes',b:'Bíceps STX',t:'Talones STX',x:'Tríceps STX',e:'Paso corto',l:'Transferencia',p:'Press',w:'Caminata lateral',n:'Abducción',h:'Elevaciones',d:'Tríceps con liga'}
 const date=$('#date'),main=$('main'),keys=['energy','morning','effort','pain','note'],prefix='ef3:',legacy='espaldaFelizTRX-v1'
 let now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());date.max=date.value=now.toISOString().slice(0,10)
@@ -78,7 +79,7 @@ function draft(){
 function load(d){
  if(!date.value||!date.checkValidity()){date.value=key?.slice(0,10)||date.max;return}
  day=d;key=date.value+':'+day
- try{if(date.value===date.max) localStorage.setItem(prefix+'tab',key)
+ try{if(date.value===date.max) localStorage.setItem(prefix+'tab31',key)
  let pending=localStorage.getItem(prefix+'draft:'+key)
  rec=JSON.parse(pending||JSON.stringify(saved[key]||{data:{}}))
  for(let i of keys)$('#'+i).value=i==='morning'?localStorage.getItem(prefix+'am:'+date.value)||'':rec[i]||''
@@ -88,9 +89,9 @@ function load(d){
  }catch{fail();return}
  render();if(blocked)fail()
 }
-const auto=()=>load('XAXBXCF'[new Date(date.value+'T12:00:00').getDay()])
+const auto=()=>load('XAFBCFB'[new Date(date.value+'T12:00:00').getDay()])
 date.onchange=auto
-for(let [i,n] of Object.entries({A:'Lun A',B:'Mié B',C:'Vie C',F:'FLEXI',X:'Pausa',L:'Antes'}))el($('nav'),'button',n).onclick=()=>load(i)
+for(let [i,n] of Object.entries({A:'Lun · A',F:'Mar / Vie · FLEXI',B:'Mié / Sáb · B',C:'Jue · C',X:'Dom · Pausa',L:'Antes'}))el($('nav'),'button',n).onclick=()=>load(i)
 for(let i of keys)$('#'+i).oninput=e=>{
  let v=e.target.value
  try{
@@ -100,15 +101,19 @@ for(let i of keys)$('#'+i).oninput=e=>{
 }
 function render(){
  clearInterval(timer);main.replaceChildren()
- ;[...$('nav').children].forEach((b,i)=>b.setAttribute('aria-pressed','ABCFXL'[i]===day))
+ ;[...$('nav').children].forEach((b,i)=>b.setAttribute('aria-pressed','AFBCXL'[i]===day))
  $('#title').textContent=plans[day][0]
+ $('#yoga').textContent=({A:'Yoga de tren superior · énfasis en tracción con ligas.',C:'Yoga de tren superior · empuje y tracción.',B:'Yoga de piernas · omite movimientos que ya trabajaste intensamente.',F:'Yoga suave o movilidad. Si los brazos u hombros siguen fatigados, elige Pausa.',X:'Domingo libre · yoga suave opcional.'})[day]||''
+ $('#legs').hidden=day!=='B';$('#legs').style.display=day==='B'?'block':'none'
+ $('#intense').checked=!!rec.intense
+ $('#intense').onchange=e=>{rec.intense=e.target.checked;draft();render()}
  let a=$('#areas');a.replaceChildren()
  for(let z of ['Espalda','Brazos','Hombros','Pecho','Piernas','Glúteos','Abdomen']){
  let b=el(a,'button',z);b.setAttribute('aria-pressed',rec.areas.includes(z))
  b.onclick=()=>{rec.areas=rec.areas.includes(z)?rec.areas.filter(v=>v!==z):rec.areas.concat(z)
  try{localStorage.setItem(prefix+'areas:'+date.value,JSON.stringify(rec.areas))}catch{fail()}draft();render()}
  }
- let light=rec.energy==='Algo fatigado',pain=rec.energy==='Con dolor lumbar'||$('#morning').value==='Dolor lumbar'
+ let light=rec.energy==='Algo fatigado'||(day==='B'&&rec.intense),pain=rec.energy==='Con dolor lumbar'||$('#morning').value==='Dolor lumbar'
  let hint=$('#hint')
  if(day==='L'){
  hint.textContent='TRX / STX y tabla · Solo para anotar series pasadas. No inicia una rutina. Deja vacías las repeticiones que no recuerdes.'
@@ -253,6 +258,6 @@ function demo(card,id,name){
  draw(0)
 }
 let lastTab=''
-try{historyView();lastTab=localStorage.getItem(prefix+'tab')||''}catch{fail()}
+try{historyView();lastTab=localStorage.getItem(prefix+'tab31')||''}catch{fail()}
 if(lastTab.startsWith(date.value+':')&&plans[lastTab.slice(-1)])load(lastTab.slice(-1));else auto()
 </script></html>
